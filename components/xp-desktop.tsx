@@ -210,6 +210,17 @@ export function XpDesktop() {
   const desktopIcons = useMemo(
     () => [
       { id: 'tpm', label: 'TPM', icon: <TpmIcon /> },
+      {
+        id: 'astrolabe',
+        label: 'Astrolabe',
+        icon: (
+          <img
+            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/astrolabe-logo-cutout-nMJyisRRjbgliHKUaz6HGEivoSNygl.png"
+            alt=""
+            className="size-11 object-contain"
+          />
+        ),
+      },
       ...projects
         .filter((p) => p.id !== 'tpm-archive')
         .map((p) => ({
@@ -294,7 +305,17 @@ export function XpDesktop() {
             x={iconPos[ic.id]?.x ?? 0}
             y={iconPos[ic.id]?.y ?? 0}
             onSelect={() => setSelected(ic.id)}
-            onOpen={() => openWindow(ic.id)}
+            onOpen={() => {
+              if (ic.id === 'astrolabe') {
+                window.open(
+                  'https://astrolabe-beryl.vercel.app/',
+                  '_blank',
+                  'noopener,noreferrer',
+                )
+                return
+              }
+              openWindow(ic.id)
+            }}
             onMove={(x, y) => moveIcon(ic.id, x, y)}
             onDragStart={() => raiseIcon(ic.id)}
           />
