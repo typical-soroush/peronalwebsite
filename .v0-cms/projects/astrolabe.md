@@ -12,8 +12,8 @@ description: >-
   replace a therapist.
 tech: []
 year: '2026'
-image: https://hebbkx1anhila5yf.public.blob.vercel-storage.com/astrolabe-logo-cutout-nMJyisRRjbgliHKUaz6HGEivoSNygl.png
-imageFit: contain
+image: /projects/astrolabe-website-preview.png
+imageFit: cover
 liveUrl: https://astrolabe-beryl.vercel.app/
 accent: '#c99027'
 status: published

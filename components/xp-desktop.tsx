@@ -221,7 +221,8 @@ export function XpDesktop({ projects }: { projects: Project[] }) {
                 src={p.image}
                 alt=""
                 aria-hidden="true"
-                className="size-11 object-contain"
+                draggable={false}
+                className="pointer-events-none size-11 select-none object-contain"
               />
             ) : (
               <FolderIcon accent={p.accent} />
