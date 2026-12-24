@@ -218,7 +218,7 @@ export function XpDesktop({ projects }: { projects: Project[] }) {
           icon:
             p.id === 'astrolabe' ? (
               <img
-                src={p.image}
+                src="/projects/astrolabe-logo.png"
                 alt=""
                 aria-hidden="true"
                 draggable={false}
