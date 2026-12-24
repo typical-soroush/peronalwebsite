@@ -1,7 +1,7 @@
 'use client'
 
 import type React from 'react'
-import { projects } from '@/lib/projects'
+import type { Project } from '@/lib/projects'
 import {
   FolderIcon,
   MailIcon,
@@ -15,6 +15,7 @@ import {
 } from './xp-icons'
 
 type StartMenuProps = {
+  projects: Project[]
   onLaunch: (id: string) => void
   onClose: () => void
   userName: string
@@ -51,6 +52,7 @@ function MenuItem({
 }
 
 export function StartMenu({
+  projects,
   onLaunch,
   onClose,
   userName,

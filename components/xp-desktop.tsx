@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { projects } from '@/lib/projects'
+import type { Project } from '@/lib/projects'
 import { DesktopIcon } from './desktop-icon'
 import { LoginDialog } from './login-dialog'
 import { PaintApp } from './paint-app'
@@ -41,7 +41,7 @@ type AppMeta = {
 }
 
 /** Registry of everything that can be opened as a window. */
-function useApps(): Record<string, AppMeta> {
+function useApps(projects: Project[]): Record<string, AppMeta> {
   return useMemo(() => {
     const apps: Record<string, AppMeta> = {
       about: {
@@ -115,7 +115,7 @@ function useApps(): Record<string, AppMeta> {
       }
     }
     return apps
-  }, [])
+  }, [projects])
 }
 
 type WinState = { id: string; minimized: boolean; ox: number; oy: number }
@@ -124,8 +124,8 @@ const ICON_COL_X = 12
 const ICON_START_Y = 12
 const ICON_STEP_Y = 84
 
-export function XpDesktop() {
-  const apps = useApps()
+export function XpDesktop({ projects }: { projects: Project[] }) {
+  const apps = useApps(projects)
   const [windows, setWindows] = useState<WinState[]>([])
   const [startOpen, setStartOpen] = useState(false)
   const [selected, setSelected] = useState<string | null>(null)
@@ -215,7 +215,18 @@ export function XpDesktop() {
         .map((p) => ({
           id: p.id,
           label: p.shortName,
-          icon: <FolderIcon accent={p.accent} />,
+          icon:
+            p.id === 'astrolabe' ? (
+              <img
+                src="/projects/astrolabe-logo.png"
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+                className="pointer-events-none size-11 select-none object-contain"
+              />
+            ) : (
+              <FolderIcon accent={p.accent} />
+            ),
         })),
       { id: 'resume', label: 'Resume', icon: <ResumeIcon /> },
       { id: 'substack', label: 'Substack', icon: <SubstackIcon /> },
@@ -225,7 +236,7 @@ export function XpDesktop() {
       { id: 'contact', label: 'Contact', icon: <MailIcon /> },
       { id: 'recycle', label: 'Recycle Bin', icon: <RecycleIcon /> },
     ],
-    [],
+    [projects],
   )
 
   // Free-form position for every desktop icon, laid out in a column initially.
@@ -327,6 +338,7 @@ export function XpDesktop() {
       {/* Start menu */}
       {startOpen ? (
         <StartMenu
+          projects={projects}
           onLaunch={openWindow}
           onClose={() => setStartOpen(false)}
           userName={userName}

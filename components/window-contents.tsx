@@ -167,10 +167,14 @@ export function ProjectContent({ project }: { project: Project }) {
       <div className="xp-inset overflow-hidden rounded-sm">
         <Image
           src={project.image || '/placeholder.svg'}
-          alt={`Screenshot of ${project.name}`}
+          alt={`Preview of ${project.name}`}
           width={720}
           height={420}
-          className="h-auto w-full"
+          className={
+            project.imageFit === 'contain'
+              ? 'h-56 w-full object-contain'
+              : 'h-auto w-full'
+          }
           priority
         />
       </div>
@@ -182,22 +186,27 @@ export function ProjectContent({ project }: { project: Project }) {
         <span className="text-[11px] text-neutral-600">{project.year}</span>
       </div>
       <p className="text-[13px] font-bold text-neutral-800">{project.tagline}</p>
+      <h2 className="text-[13px] font-bold text-neutral-800">Overview</h2>
       <p className="leading-relaxed text-neutral-800">{project.description}</p>
 
-      <div className="flex flex-wrap gap-1.5">
-        {project.tech.map((t) => (
-          <span
-            key={t}
-            className="xp-inset rounded-sm px-2 py-0.5 text-[11px] text-neutral-700"
-          >
-            {t}
-          </span>
-        ))}
-      </div>
+      {project.tech.length > 0 ? (
+        <div className="flex flex-wrap gap-1.5">
+          {project.tech.map((t) => (
+            <span
+              key={t}
+              className="xp-inset rounded-sm px-2 py-0.5 text-[11px] text-neutral-700"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+      ) : null}
 
       <div className="mt-1 flex gap-2 border-t border-neutral-400/60 pt-3">
         <XpButton href={project.liveUrl}>Visit Site</XpButton>
-        <XpButton href={project.sourceUrl}>View Source</XpButton>
+        {project.sourceUrl && project.sourceUrl !== project.liveUrl ? (
+          <XpButton href={project.sourceUrl}>View Source</XpButton>
+        ) : null}
       </div>
     </div>
   )
