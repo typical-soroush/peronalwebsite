@@ -215,7 +215,17 @@ export function XpDesktop({ projects }: { projects: Project[] }) {
         .map((p) => ({
           id: p.id,
           label: p.shortName,
-          icon: <FolderIcon accent={p.accent} />,
+          icon:
+            p.id === 'astrolabe' ? (
+              <img
+                src={p.image}
+                alt=""
+                aria-hidden="true"
+                className="size-11 object-contain"
+              />
+            ) : (
+              <FolderIcon accent={p.accent} />
+            ),
         })),
       { id: 'resume', label: 'Resume', icon: <ResumeIcon /> },
       { id: 'substack', label: 'Substack', icon: <SubstackIcon /> },

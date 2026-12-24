@@ -186,6 +186,7 @@ export function ProjectContent({ project }: { project: Project }) {
         <span className="text-[11px] text-neutral-600">{project.year}</span>
       </div>
       <p className="text-[13px] font-bold text-neutral-800">{project.tagline}</p>
+      <h2 className="text-[13px] font-bold text-neutral-800">Overview</h2>
       <p className="leading-relaxed text-neutral-800">{project.description}</p>
 
       {project.tech.length > 0 ? (
