@@ -1,5 +1,7 @@
 import { XpDesktop } from '@/components/xp-desktop'
+import { getProjects } from '@/lib/projects'
 
-export default function Page() {
-  return <XpDesktop />
+export default async function Page() {
+  const projects = await getProjects()
+  return <XpDesktop projects={projects} />
 }

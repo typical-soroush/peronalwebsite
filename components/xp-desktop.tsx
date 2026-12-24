@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { projects } from '@/lib/projects'
+import type { Project } from '@/lib/projects'
 import { DesktopIcon } from './desktop-icon'
 import { LoginDialog } from './login-dialog'
 import { PaintApp } from './paint-app'
@@ -41,7 +41,7 @@ type AppMeta = {
 }
 
 /** Registry of everything that can be opened as a window. */
-function useApps(): Record<string, AppMeta> {
+function useApps(projects: Project[]): Record<string, AppMeta> {
   return useMemo(() => {
     const apps: Record<string, AppMeta> = {
       about: {
@@ -115,7 +115,7 @@ function useApps(): Record<string, AppMeta> {
       }
     }
     return apps
-  }, [])
+  }, [projects])
 }
 
 type WinState = { id: string; minimized: boolean; ox: number; oy: number }
@@ -124,8 +124,8 @@ const ICON_COL_X = 12
 const ICON_START_Y = 12
 const ICON_STEP_Y = 84
 
-export function XpDesktop() {
-  const apps = useApps()
+export function XpDesktop({ projects }: { projects: Project[] }) {
+  const apps = useApps(projects)
   const [windows, setWindows] = useState<WinState[]>([])
   const [startOpen, setStartOpen] = useState(false)
   const [selected, setSelected] = useState<string | null>(null)
@@ -210,17 +210,6 @@ export function XpDesktop() {
   const desktopIcons = useMemo(
     () => [
       { id: 'tpm', label: 'TPM', icon: <TpmIcon /> },
-      {
-        id: 'astrolabe',
-        label: 'Astrolabe',
-        icon: (
-          <img
-            src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/astrolabe-logo-cutout-nMJyisRRjbgliHKUaz6HGEivoSNygl.png"
-            alt=""
-            className="size-11 object-contain"
-          />
-        ),
-      },
       ...projects
         .filter((p) => p.id !== 'tpm-archive')
         .map((p) => ({
@@ -236,7 +225,7 @@ export function XpDesktop() {
       { id: 'contact', label: 'Contact', icon: <MailIcon /> },
       { id: 'recycle', label: 'Recycle Bin', icon: <RecycleIcon /> },
     ],
-    [],
+    [projects],
   )
 
   // Free-form position for every desktop icon, laid out in a column initially.
@@ -305,17 +294,7 @@ export function XpDesktop() {
             x={iconPos[ic.id]?.x ?? 0}
             y={iconPos[ic.id]?.y ?? 0}
             onSelect={() => setSelected(ic.id)}
-            onOpen={() => {
-              if (ic.id === 'astrolabe') {
-                window.open(
-                  'https://astrolabe-beryl.vercel.app/',
-                  '_blank',
-                  'noopener,noreferrer',
-                )
-                return
-              }
-              openWindow(ic.id)
-            }}
+            onOpen={() => openWindow(ic.id)}
             onMove={(x, y) => moveIcon(ic.id, x, y)}
             onDragStart={() => raiseIcon(ic.id)}
           />
@@ -348,6 +327,7 @@ export function XpDesktop() {
       {/* Start menu */}
       {startOpen ? (
         <StartMenu
+          projects={projects}
           onLaunch={openWindow}
           onClose={() => setStartOpen(false)}
           userName={userName}
